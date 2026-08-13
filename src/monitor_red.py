@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-
+from src.reporte import generar_reporte
 """
 Proyecto Final NetDevOps
 Modulo de monitoreo de infraestructura de red.
@@ -40,6 +40,8 @@ def main():
     )
 
     mostrar_estado(router)
+    ruta_reporte = generar_reporte(router)
+    print(f"Reporte generado en: {ruta_reporte}")
 
 
 if __name__ == "__main__":
