@@ -1,0 +1,24 @@
+# Variables de entorno y credenciales
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Archivos generados
+reports/*.json
+reports/*.txt
+
+# Backups generados por Ansible
+ansible/backups/
+
+# VS Code
+.vscode/
+
+# Sistema operativo
+.DS_Store
