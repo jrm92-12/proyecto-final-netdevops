@@ -1,0 +1,31 @@
+---
+- name: CONFIGURACION AUTOMATIZADA DE DISPOSITIVOS CISCO
+  hosts: cisco
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: Consultar hostname antes del cambio
+      ios_command:
+        commands:
+          - show running-config | include hostname
+      register: estado_antes
+
+    - name: Mostrar configuracion antes del cambio
+      debug:
+        var: estado_antes.stdout
+
+    - name: Configurar banner de administracion
+      ios_config:
+        lines:
+          - banner motd ^ACCESO EXCLUSIVO PARA PERSONAL AUTORIZADO^C
+
+    - name: Consultar configuracion despues del cambio
+      ios_command:
+        commands:
+          - show running-config | include banner
+      register: estado_despues
+
+    - name: Mostrar configuracion despues del cambio
+      debug:
+        var: estado_despues.stdout

@@ -1,0 +1,24 @@
+---
+- name: RESPALDO AUTOMATICO DE DISPOSITIVOS CISCO
+  hosts: cisco
+  gather_facts: false
+  connection: network_cli
+
+  tasks:
+    - name: Obtener running-config
+      ios_command:
+        commands:
+          - show running-config
+      register: config
+
+    - name: Crear directorio de backups
+      file:
+        path: backups
+        state: directory
+      delegate_to: localhost
+
+    - name: Guardar configuracion
+      copy:
+        content: "{{ config.stdout[0] }}"
+        dest: "backups/show_run_{{ inventory_hostname }}.txt"
+      delegate_to: localhost
