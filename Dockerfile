@@ -7,11 +7,10 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src/ ./src/
-COPY reports/ ./reports/
 
-RUN useradd --create-home appuser
-
-RUN chown -R appuser:appuser /app
+RUN mkdir -p /app/reports \
+    && useradd --create-home appuser \
+    && chown -R appuser:appuser /app
 
 USER appuser
 
